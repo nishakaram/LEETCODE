@@ -11,11 +11,11 @@ class Solution {
         for(int i = n-2; i >= 0; i--) {
             rightMax[i] = Math.max(height[i], rightMax[i+1]);
         }
-        int trappedWater = 0;
-        for(int i = 0; i<n; i++) {
+        int tw = 0;
+        for(int i = 0; i < n; i++) {
             int waterLevel = Math.min(leftMax[i], rightMax[i]);
-            trappedWater += waterLevel - height[i];
+            tw += waterLevel - height[i];
         }
-        return trappedWater;
+        return tw;
     }
 }
